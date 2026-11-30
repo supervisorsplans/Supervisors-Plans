@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-04T20:40:00+03:00",
+  "updatedAt": "2026-11-30T10:45:00+03:00",
   "plans": {
-    "mode": "schedule",
-    "opensAt": "2026-11-04T20:40",
-    "closesAt": "2026-11-05T02:40",
+    "mode": "open",
+    "opensAt": "",
+    "closesAt": "",
     "message": ""
   },
   "wishes": {
