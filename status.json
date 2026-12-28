@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-03T18:38:00+03:00",
+  "updatedAt": "2026-12-28T19:56:04+03:00",
   "plans": {
-    "mode": "schedule",
+    "mode": "open",
     "opensAt": "",
-    "closesAt": "2026-12-03T19:38",
-    "message": "تم إغلاق الرابط لانتهاء الموعد المحدد"
+    "closesAt": "",
+    "message": ""
   },
   "wishes": {
     "mode": "closed",

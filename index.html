@@ -145,6 +145,7 @@ const TYPE_META = {
   summer:{label:'إجازة صيفية', color:'#1D6FA5', bg:'#E1EEF7'},
   info:{label:'حدث دراسي', color:'#12344D', bg:'#E7EEF3'},
   additional:{label:'إجازة إضافية', color:'#B23A48', bg:'#FBE4E7'},
+  weekly:{label:'إجازة أسبوعية (الجمعة والسبت)', color:'#5B6770', bg:'#E9ECEF'},
 };
 const HOLIDAYS = [
   {start:'2026-08-23', end:'2026-08-23', label:'بداية العام الدراسي 1448هـ', type:'info'},
@@ -160,7 +161,7 @@ const HOLIDAYS = [
   {start:'2027-05-07', end:'2027-05-22', label:'إجازة عيد الأضحى', type:'religious'},
   {start:'2027-06-25', end:'2027-08-14', label:'الإجازة الصيفية', type:'summer'},
 ];
-function holidayFor(dateStr){ return dateStr ? HOLIDAYS.find(h=> dateStr>=h.start && dateStr<=h.end) : null; }
+function holidayFor(dateStr){ if(!dateStr) return null; const h=HOLIDAYS.find(h=> dateStr>=h.start && dateStr<=h.end); if(h) return h; const wd=new Date(dateStr+'T00:00:00').getDay(); return (wd===5||wd===6) ? {start:dateStr,end:dateStr,label:'إجازة أسبوعية',type:'weekly'} : null; }
 function todayISO(){ return new Date().toISOString().slice(0,10); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtDate(d){ if(!d) return '—'; try{ const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d; } }
