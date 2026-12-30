@@ -120,7 +120,7 @@ if(window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 const WEEKDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 const NITAQS = ['الأول','الثاني','الثالث'];
 const SPECIALIST_NITAQ = '__spec__';
-const SPECIALIST_DOMAINS = ['اخصائي نواتج التعلم','اخصائي النشاط الطلابي','اخصائي التوجيه الطلابي','اخصائي الإدارة المدرسية'];
+const SPECIALIST_DOMAINS = ['اخصائي نواتج التعلم','اخصائي النشاط الطلابي','اخصائي التوجيه الطلابي','اخصائي الإدارة المدرسية','مشرف دعم التميز'];
 const SPECIALIST_SUPERVISORS = [
   {id:'sp_spec1', name:'د. يحي عامر يحي حمدي', domain:'اخصائي نواتج التعلم', nitaq:SPECIALIST_NITAQ, gender:'بنين'},
   {id:'sp_spec2', name:'هاني عبدالله زيد الدريهم', domain:'اخصائي نواتج التعلم', nitaq:SPECIALIST_NITAQ, gender:'بنين'},
@@ -134,6 +134,24 @@ const SPECIALIST_SUPERVISORS = [
   {id:'sp_spec10', name:'اشواق محمد بن سعيد القحطاني', domain:'اخصائي التوجيه الطلابي', nitaq:SPECIALIST_NITAQ, gender:'بنات'},
   {id:'sp_spec12', name:'محمد بن عبدالله بن عبدالعزيز بن خنين', domain:'اخصائي الإدارة المدرسية', nitaq:SPECIALIST_NITAQ, gender:'بنين'},
   {id:'sp_spec13', name:'نورة سعد سعيد الشهراني', domain:'اخصائي الإدارة المدرسية', nitaq:SPECIALIST_NITAQ, gender:'بنات'},
+  {id:'sp_dt1', name:'بدر محمد حسن بن جدوع', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt2', name:'عبدالله حسن شارع الرمثي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt3', name:'فاطمه عطاالله عبدالعزيز الفهيد', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt4', name:'شيخه سالم عبدالله آل عقيل', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt5', name:'سمر محمد عبدالعزيز الحويطان', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt6', name:'مريم فهد سعد العميري', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt7', name:'أسماء إبراهيم راشد الهذيلي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt8', name:'تركيه مريخان سهل المطيري', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt9', name:'جواهر ناصر إبراهيم العييناء', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt10', name:'ريم سعد عبدالرحمن الدبيس', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt11', name:'فاطمه أحمد يحيى كعبي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt12', name:'نجلاء محمد عبدالرحمن الخضيري', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt13', name:'نوره عبدالله بن ناصر الدوسري', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt14', name:'نوره فهد محمد بن سيف', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt15', name:'نوف عبدالعزيز محمد الدليمي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt16', name:'فاطمة محمد علي الدوسري', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt17', name:'منى محمد إبراهيم السعيدي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
+  {id:'sp_dt18', name:'هند محمد حامد العتيبي', domain:'مشرف دعم التميز', nitaq:SPECIALIST_NITAQ, gender:'all'},
 ];
 function isSpecialist(supId){ return SPECIALIST_SUPERVISORS.some(s=>s.id===supId); }
 
@@ -184,6 +202,7 @@ let state = { nitaq:'', supervisor:'', month:'', visits:[], curDate:'', curSchoo
 function schoolsFor(supId){
   if(isSpecialist(supId)){
     const sp = SPECIALIST_SUPERVISORS.find(s=>s.id===supId);
+    if(sp && sp.gender==='all') return SEED.schools.slice();
     return SEED.schools.filter(s=>s.gender===(sp&&sp.gender));
   }
   return SEED.schools.filter(s=>s.supervisorId===supId);
